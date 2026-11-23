@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: dhl
+      POSTGRES_PASSWORD: dhl
+      POSTGRES_DB: dhl_rutas
+    ports:
+      - "5433:5432"   # 5433 on your machine, in case you already have a local Postgres on 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dhl -d dhl_rutas"]
+      interval: 2s
+      retries: 15
+
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://dhl:dhl@db:5432/dhl_rutas
+      SECRET_KEY: dev-local
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy   # App waits until Postgres accepts connections
+
+volumes:
+  pgdata:

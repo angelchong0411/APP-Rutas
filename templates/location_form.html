@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>{{ 'Editar' if location.id else 'Nueva' }} location</h1>
+  <form method="post">
+    <label>Nombre <input name="nombre" value="{{ location.nombre or '' }}" required></label>
+    <label>Zona <input name="zona" value="{{ location.zona or '' }}"></label>
+    <label>Ruta
+      <select name="ruta_id" required>
+        {% for r in rutas %}
+          <option value="{{ r.id }}" {% if r.id == location.ruta_id %}selected{% endif %}>{{ r.nombre }} — {{ r.descripcion }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit">Guardar</button>
+    <a href="{{ url_for('locations') }}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}

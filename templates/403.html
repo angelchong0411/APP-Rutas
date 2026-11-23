@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>403 · Acceso denegado</h1>
+  <p>Tu rol no tiene permiso para ver esta página.</p>
+  <a href="{{ url_for('escanear') }}">Volver al inicio</a>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Escanear guía</h1>
+  <form method="get" id="form-escaneo" class="inline">
+    <input type="text" name="codigo" id="codigo" value="{{ codigo }}"
+           placeholder="Escanea o escribe el número de guía" autofocus autocomplete="off">
+    <button type="submit">Buscar</button>
+    <button type="button" id="btn-camara" class="secondary">Usar cámara</button>
+  </form>
+  <div id="lector"></div>
+</div>
+
+{% if guia %}
+<div class="card resultado">
+  <div class="ruta-grande">RUTA {{ guia.location.ruta.nombre }}</div>
+  <div class="sub">{{ guia.location.ruta.descripcion }}</div>
+  <table>
+    <tr><th>Guía</th><td>{{ guia.codigo }}</td></tr>
+    <tr><th>Location</th><td>{{ guia.location.nombre }}</td></tr>
+    <tr><th>Zona</th><td>{{ guia.location.zona }}</td></tr>
+    <tr><th>Contacto</th><td>{{ guia.contacto_nombre }}</td></tr>
+    <tr><th>Teléfono</th><td>{{ guia.contacto_telefono }}</td></tr>
+    <tr><th>Dirección</th><td>{{ guia.direccion }}</td></tr>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script>
+  // A USB scanner types the code and presses Enter, so the form submits by itself.
+  // The camera button is for phones (needs HTTPS, which Railway provides).
+  const boton = document.getElementById("btn-camara");
+  let lector = null;
+
+  boton.addEventListener("click", async () => {
+    if (lector) {
+      await lector.stop();
+      lector = null;
+      boton.textContent = "Usar cámara";
+      return;
+    }
+    lector = new Html5Qrcode("lector", { experimentalFeatures: { useBarCodeDetectorIfSupported: true } });
+    boton.textContent = "Detener cámara";
+    lector.start(
+      { facingMode: "environment" },
+      { fps: 10, qrbox: { width: 300, height: 120 } },
+      async (texto) => {
+        await lector.stop();
+        document.getElementById("codigo").value = texto;
+        document.getElementById("form-escaneo").submit();
+      }
+    ).catch((err) => {
+      alert("No se pudo abrir la cámara: " + err);
+      lector = null;
+      boton.textContent = "Usar cámara";
+    });
+  });
+</script>
+{% endblock %}

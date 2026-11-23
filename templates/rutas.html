@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="row">
+    <h1>Rutas</h1>
+    {% if tiene_permiso('editar_rutas') %}<a class="button" href="{{ url_for('ruta_form') }}">+ Nueva ruta</a>{% endif %}
+  </div>
+</div>
+{% for ruta in rutas %}
+<div class="card">
+  <div class="row">
+    <h2>{{ ruta.nombre }} <small>{{ ruta.descripcion }}</small></h2>
+    {% if tiene_permiso('editar_rutas') %}
+    <div class="acciones">
+      <a href="{{ url_for('ruta_form', ruta_id=ruta.id) }}">Editar</a>
+      <form method="post" action="{{ url_for('ruta_eliminar', ruta_id=ruta.id) }}"
+            onsubmit="return confirm('¿Eliminar la ruta {{ ruta.nombre }}?')">
+        <button class="danger small">Eliminar</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  <p class="chips">
+    {% for loc in ruta.locations %}<span class="chip">{{ loc.nombre }}</span>{% else %}<em>Sin locations</em>{% endfor %}
+  </p>
+</div>
+{% endfor %}
+{% endblock %}
