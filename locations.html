@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="row">
+    <h1>Locations ({{ locations|length }})</h1>
+    {% if tiene_permiso('editar_rutas') %}<a class="button" href="{{ url_for('location_form') }}">+ Nueva location</a>{% endif %}
+  </div>
+  <form method="get" class="inline">
+    <input name="q" value="{{ q }}" placeholder="Buscar location...">
+    <button type="submit" class="secondary">Buscar</button>
+  </form>
+  <table>
+    <thead><tr><th>Location</th><th>Zona</th><th>Ruta</th><th>Guías</th>{% if tiene_permiso('editar_rutas') %}<th></th>{% endif %}</tr></thead>
+    <tbody>
+    {% for loc in locations %}
+      <tr>
+        <td>{{ loc.nombre }}</td>
+        <td>{{ loc.zona }}</td>
+        <td>{{ loc.ruta.nombre }}</td>
+        <td>{{ loc.guias|length }}</td>
+        {% if tiene_permiso('editar_rutas') %}
+        <td class="acciones">
+          <a href="{{ url_for('location_form', location_id=loc.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('location_eliminar', location_id=loc.id) }}"
+                onsubmit="return confirm('¿Eliminar {{ loc.nombre }}?')">
+            <button class="danger small">Eliminar</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

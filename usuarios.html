@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+{% if reset_password %}
+<div class="flash ok">
+  Contraseña temporal de <b>{{ reset_email }}</b>: <code>{{ reset_password }}</code><br>
+  Cópiala ahora, no se vuelve a mostrar. El usuario deberá cambiarla al entrar.
+</div>
+{% endif %}
+
+<div class="card">
+  <h1>Usuarios</h1>
+  <table>
+    <thead><tr><th>Email</th><th>Nombre</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+    {% for u in usuarios %}
+      <tr>
+        <td>{{ u.email }}</td>
+        <td>{{ u.nombre }}</td>
+        <td><span class="badge">{{ u.rol }}</span></td>
+        <td>{{ 'Contraseña temporal' if u.debe_cambiar_password else 'Activo' }}</td>
+        <td class="acciones">
+          <a href="{{ url_for('usuario_editar', usuario_id=u.id) }}">Editar</a>
+          <form method="post" action="{{ url_for('usuario_reset', usuario_id=u.id) }}"
+                onsubmit="return confirm('¿Resetear la contraseña de {{ u.email }}?')">
+            <button class="secondary small">Reset password</button>
+          </form>
+          {% if u.id != current_user.id %}
+          <form method="post" action="{{ url_for('usuario_eliminar', usuario_id=u.id) }}"
+                onsubmit="return confirm('¿Eliminar a {{ u.email }}?')">
+            <button class="danger small">Eliminar</button>
+          </form>
+          {% endif %}
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card narrow">
+  <h2>Crear usuario</h2>
+  <form method="post" action="{{ url_for('usuarios') }}">
+    <label>Email <input type="email" name="email" required></label>
+    <label>Nombre <input name="nombre" required></label>
+    <label>Rol
+      <select name="rol"><option value="user">user</option><option value="admin">admin</option></select>
+    </label>
+    <label>Contraseña temporal (mín. 8) <input name="password" minlength="8" required></label>
+    <button type="submit">Crear</button>
+  </form>
+</div>
+{% endblock %}

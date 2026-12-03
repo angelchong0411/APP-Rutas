@@ -12,7 +12,7 @@ def init_db():
     # First run only: create the admin from env vars
     if Usuario.query.count() == 0:
         admin = Usuario(
-            email=os.environ.get("ADMIN_EMAIL", "admin@dhl.local").lower(),
+            email=os.environ.get("ADMIN_EMAIL", "admin@glc.com").lower(),
             nombre="Administrador",
             rol="admin",
             debe_cambiar_password=True,

@@ -47,7 +47,7 @@ class Location(db.Model):
 
 
 class Guia(db.Model):
-    """Simulates the waybill data that would come from DHL's systems."""
+    """Simulates the waybill data that would come from GLC's systems."""
 
     __tablename__ = "guias"
 

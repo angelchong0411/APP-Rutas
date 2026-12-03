@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rutas GLC{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <span class="logo">GLC <small>Rutas</small></span>
+    {% if current_user.is_authenticated and not current_user.debe_cambiar_password %}
+    <nav>
+      {% if tiene_permiso('escanear') %}<a href="{{ url_for('escanear') }}">Escanear</a>{% endif %}
+      {% if tiene_permiso('ver_rutas') %}<a href="{{ url_for('rutas') }}">Rutas</a>
+      <a href="{{ url_for('locations') }}">Locations</a>{% endif %}
+      {% if tiene_permiso('ver_guias') %}<a href="{{ url_for('guias') }}">Guías</a>{% endif %}
+      {% if tiene_permiso('gestionar_usuarios') %}<a href="{{ url_for('usuarios') }}">Usuarios</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% if current_user.is_authenticated %}
+    <div class="user">
+      {{ current_user.nombre }} <span class="badge">{{ current_user.rol }}</span>
+      <a href="{{ url_for('cambiar_password') }}">Contraseña</a>
+      <a href="{{ url_for('logout') }}">Salir</a>
+    </div>
+    {% endif %}
+  </header>
+
+  <main>
+    {% for categoria, mensaje in get_flashed_messages(with_categories=true) %}
+      <div class="flash {{ categoria }}">{{ mensaje }}</div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

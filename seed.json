@@ -1,0 +1,226 @@
+{
+  "rutas": [
+    {
+      "nombre": "CCS1",
+      "descripcion": "Zona Este",
+      "zona": "Este",
+      "locations": [
+        "Lebrum",
+        "Boleita",
+        "El marquez",
+        "La urbina",
+        "El llanito",
+        "Macaracuay",
+        "Palo Verde",
+        "Mariche",
+        "Terrazas del avila",
+        "Urbanizacion miranda",
+        "Petare",
+        "Buena vista",
+        "La california",
+        "los cortijos",
+        "Los Ruices",
+        "La carlota"
+      ]
+    },
+    {
+      "nombre": "CCS2",
+      "descripcion": "Zona Oeste",
+      "zona": "Oeste",
+      "locations": [
+        "La yaguara",
+        "La candelaria",
+        "San Bernandino",
+        "La Hoyada",
+        "Sabana grande",
+        "plaza venezuela",
+        "Bello monte",
+        "Los chaguaramos",
+        "Santa monica",
+        "Valle abajo",
+        "Las acacias",
+        "Prados de Maria",
+        "El cementerio",
+        "La florida",
+        "El bosque",
+        "Las Palmas",
+        "Mariperez",
+        "El silencio",
+        "El paraiso",
+        "San Martin",
+        "Vista Alegre"
+      ]
+    },
+    {
+      "nombre": "CCS3",
+      "descripcion": "Zona Sur",
+      "zona": "Sur",
+      "locations": [
+        "Prados del este",
+        "El Hatillo",
+        "Cumbre de Curumo",
+        "Colinas de bello monte",
+        "Los campitos",
+        "Las mercedes",
+        "Chulavista",
+        "El cafetal",
+        "Caurimare",
+        "Chuao",
+        "Colinas de los ruices",
+        "Los naranjos de cafetal",
+        "Los naranjos de las mercedes",
+        "Llano verde",
+        "Cerro verde",
+        "Los samanes",
+        "San roman",
+        "Alto prado",
+        "Santa fe",
+        "vale arriba",
+        "la trinidad",
+        "Baruta",
+        "Manzanares",
+        "La boyera",
+        "Oripoto"
+      ]
+    },
+    {
+      "nombre": "CCS4",
+      "descripcion": "Zona Norte",
+      "zona": "Norte",
+      "locations": [
+        "La castellana",
+        "Altamira",
+        "Los palos Grandes",
+        "Santa Maria",
+        "Campo Alegre",
+        "Chacao",
+        "Chacaito",
+        "El rosal",
+        "Los dos caminos",
+        "Santa eduvigies",
+        "Sebucan"
+      ]
+    }
+  ],
+  "guias": [
+    {
+      "codigo": "5335007753",
+      "contacto_nombre": "EDWEEN MIQUELENA",
+      "direccion": "Carapita Calle Real Santa Eduviges, Al lado del supermercado Milenium",
+      "location": "Santa eduvigies",
+      "contacto_telefono": "4129136308"
+    },
+    {
+      "codigo": "6165724924",
+      "contacto_nombre": "PROYECTOS Y DESARROLLOS TOMTOM, C.A.",
+      "direccion": "URB. LA YAGUARA, AV. GARCIA GONZALEZ DA SILVA, 5TA CALLE, PLOT 2B, GALPON S/N, DISTRITO CAPI",
+      "location": "La yaguara",
+      "contacto_telefono": "4141403751"
+    },
+    {
+      "codigo": "4094071564",
+      "contacto_nombre": "MINERVA GRAPHIC C A",
+      "direccion": "ESQUINA MIRADOR A ESMERALDA, EDIFICIO DARIJAK PB LOCAL 7",
+      "location": "La candelaria",
+      "contacto_telefono": "4129216224"
+    },
+    {
+      "codigo": "3885930145",
+      "contacto_nombre": "NELSON FARFAN",
+      "direccion": "Av vollmer .Edif lord center, Apto 11E",
+      "location": "San Bernandino",
+      "contacto_telefono": "4142931107"
+    },
+    {
+      "codigo": "4649433272",
+      "contacto_nombre": "YUSIFBAY ALIYEV",
+      "direccion": "Transversal 5, 5ta. Transversal, con Cuarta Avenida, Caracas",
+      "location": "Altamira",
+      "contacto_telefono": "4227504040"
+    },
+    {
+      "codigo": "4182392034",
+      "contacto_nombre": "MHOV ABOGADOS",
+      "direccion": "5613 Avenida Francisco de Miranda, Edificio Cavendes, Piso 1, Oficina 101",
+      "location": "Los palos Grandes",
+      "contacto_telefono": "4127439760"
+    },
+    {
+      "codigo": "1525391663",
+      "contacto_nombre": "PROVESALUD PLUS",
+      "direccion": "Avenida principal de Santa Maria, Residencies arbolada apto 52 c",
+      "location": "Santa Maria",
+      "contacto_telefono": "4143154997"
+    },
+    {
+      "codigo": "6338218176",
+      "contacto_nombre": "SCHLUMBERGER VENEZUELA S.A.",
+      "direccion": "Avenida Rio Caura Edif Torre Humboldt -, Oficina 20-10 Prados Del Este",
+      "location": "Prados del este",
+      "contacto_telefono": "2129074633"
+    },
+    {
+      "codigo": "3791975106",
+      "contacto_nombre": "RABIH DIB",
+      "direccion": "VENEZUELA ESTADO MIRANDA MUNICIPIO, EL HATILLO LA BOYERA AVENIDA 3",
+      "location": "El Hatillo",
+      "contacto_telefono": "4143805421"
+    },
+    {
+      "codigo": "7154877041",
+      "contacto_nombre": "ALEJANDRO JOSE GONZALEZ",
+      "direccion": "Av. Principal de Cumbres de Curumo, Edit Salto Caroni, Piso 2, Apartamento 2C",
+      "location": "Cumbre de Curumo",
+      "contacto_telefono": "4162157412"
+    },
+    {
+      "codigo": "1703815105",
+      "contacto_nombre": "LABORATORIO COFASA S.A.",
+      "direccion": "AV PRINCIPAL EDIF COFASA,PISO 4, OF 4TO URB INDUSTRIAL LEBRUN",
+      "location": "Lebrum",
+      "contacto_telefono": "4241418370"
+    },
+    {
+      "codigo": "2824214400",
+      "contacto_nombre": "IMPORTADORA SERVIALIMENTOS EXPRESS",
+      "direccion": "3ra Transversal, Quinta Los Tres No 31, Urb. Boleita Sur - Zona postal 1070",
+      "location": "Boleita",
+      "contacto_telefono": "2122399127"
+    },
+    {
+      "codigo": "1835761491",
+      "contacto_nombre": "LEONIDA DOUMAT",
+      "direccion": "CENTRO COMMERCIAL EL MARQUES PB160 AV FRANCIS, CARACAS",
+      "location": "El marquez",
+      "contacto_telefono": "4141530684"
+    },
+    {
+      "codigo": "5548789455",
+      "contacto_nombre": "VENEZUELA",
+      "direccion": "2? Av. de Campo Alegre, n?16 CAMPO, ALEGRE",
+      "location": "Campo Alegre",
+      "contacto_telefono": "2129859985"
+    },
+    {
+      "codigo": "2209977571",
+      "contacto_nombre": "ALVARO ORTUNO",
+      "direccion": "AV PPL DE SAN MARINO, ., 1-A, EDIF LOFT SAN MARINO URB SAN MARINO",
+      "location": "Chacao",
+      "contacto_telefono": "4142314038"
+    },
+    {
+      "codigo": "3153618720",
+      "contacto_nombre": "MARIAM ISABEL MEDINA",
+      "direccion": "El rosal, Edificio estancia real",
+      "location": "El rosal",
+      "contacto_telefono": "4247272625"
+    },
+    {
+      "codigo": "9934512954",
+      "contacto_nombre": "WILMER JOSE GOMEZ SUAREZ",
+      "direccion": "EDIF CONCORDE PISO 5 LA URBINA, SUCRE",
+      "location": "La urbina",
+      "contacto_telefono": "4241491450"
+    }
+  ]
+}

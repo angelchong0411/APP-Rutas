@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>Guías ({{ guias|length }})</h1>
+  <p class="hint">Datos simulados de GLC. Puedes escanear estos códigos desde otro dispositivo.</p>
+  <table>
+    <thead><tr><th>Código de barras</th><th>Contacto</th><th>Teléfono</th><th>Location</th><th>Ruta</th></tr></thead>
+    <tbody>
+    {% for g in guias %}
+      <tr>
+        <td><a href="{{ url_for('escanear', codigo=g.codigo) }}">
+          <svg class="barcode" jsbarcode-value="{{ g.codigo }}" jsbarcode-format="CODE128"
+               jsbarcode-height="40" jsbarcode-fontsize="14"></svg></a></td>
+        <td>{{ g.contacto_nombre }}</td>
+        <td>{{ g.contacto_telefono }}</td>
+        <td>{{ g.location.nombre }}</td>
+        <td>{{ g.location.ruta.nombre }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script>JsBarcode(".barcode").init();</script>
+{% endblock %}

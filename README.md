@@ -53,7 +53,7 @@ flask --app app run --debug
 
 Open http://localhost:8000 (Docker) or http://localhost:5000 (Flask).
 
-Default admin: `admin@dhl.local` / `Admin12345`. You'll be asked to change the password on first login.
+Default admin: `admin@glc.com` / `Admin12345`. You'll be asked to change the password on first login.
 
 On first startup, the app creates the tables and the admin user, and loads the sample routes, locations and waybills from `data/seed.json`.
 

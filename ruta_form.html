@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>{{ 'Editar' if ruta.id else 'Nueva' }} ruta</h1>
+  <form method="post">
+    <label>Nombre <input name="nombre" value="{{ ruta.nombre or '' }}" required></label>
+    <label>Descripción <input name="descripcion" value="{{ ruta.descripcion or '' }}"></label>
+    <button type="submit">Guardar</button>
+    <a href="{{ url_for('rutas') }}">Cancelar</a>
+  </form>
+</div>
+{% endblock %}
